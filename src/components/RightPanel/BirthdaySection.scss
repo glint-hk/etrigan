@@ -1,0 +1,55 @@
+#birthdaySection, #topProfiles {
+
+    padding: 30px;
+    .mb-20 {
+        margin-bottom: 20px;
+    }
+    .birthday-section {
+
+        .heading {
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding-bottom: 5px;
+            border-bottom: solid #E2E2E2 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .date {
+            font-weight: 500;
+            font-size: 0.8rem;
+            margin-bottom: 4px;
+        }
+
+        .name {
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            a {
+                    
+                text-decoration: none;
+                }
+
+            div {
+                width: 100%;
+                background-color: #EDEDED;
+                padding: 4px;
+                border-radius: 5px;
+                margin-bottom: 5px;
+                font-size: 0.7rem;
+                color: black;
+                
+            }
+        }
+    }
+}
+
+#birthdaySection {
+    max-height: 600px;
+    overflow: hidden;
+    overflow-y: scroll;
+    scrollbar-width: none;
+}
+
+.loading-container {
+    max-height: 300px;
+}

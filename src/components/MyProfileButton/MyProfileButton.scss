@@ -1,0 +1,91 @@
+#myProfileButton {
+    margin: auto;
+    width: 100%;
+    cursor: pointer;
+    .profile-button {
+        padding: 10px;
+
+        .profile-button-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            height: 60px;
+            border-radius: 10px;
+
+            .profile-photo {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                object-fit: cover;
+                margin-right: 5px;
+            }
+
+            .profile-info {
+                padding-left: 10px;
+                text-align: left;
+                
+                h1 {
+                    font-size: .9rem;
+                    margin-bottom: 4px;
+                }
+
+                p {
+                    font-weight: 500;
+                    text-transform: uppercase;
+                    font-size: .75rem;
+                }
+            }
+        }
+
+        .profile-button-inner:hover {
+            box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.05);
+        }
+    }
+
+    #extendedButton {
+        top: 0;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+
+        .extended-container {
+            position: absolute;
+            top: 14px;
+            width: 260px;
+            border-radius: 0px 0px 10px 10px;
+            border: 10px;
+            background-color: white;
+            box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.10);
+
+            .profile-button-inner {
+                box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.10);
+            }
+
+            .options-container {
+                display: flex;
+                flex-direction: column;
+                margin-top: 15px;
+                padding-bottom: 10px;
+
+                a {
+                    text-decoration: none;
+                    padding: 10px 20px;
+                    font-size: .8rem;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    border-radius: 10px;
+                    color: #777;
+
+                    span {
+                        margin-right: 5px;
+                    }
+                }
+
+                a:hover {
+                    color: rgba(192, 46, 46, 1);
+                }
+            }
+        }
+    }
+}

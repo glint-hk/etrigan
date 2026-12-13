@@ -1,0 +1,131 @@
+#cca {
+    width: 100%;
+    .card {
+        padding: 30px;
+
+        .container {
+            display: inline-flex;
+            width: 100%;
+            text-align: center;
+            
+            .cca-main {
+                display: inline-block;
+                width: 100%;
+                // max-width: 500px;
+                text-align: center;
+
+                .cca-logo {
+                    width: 150px;
+                    height: 150px;
+                    // border: 3px solid rgba(192, 46, 46, 0.5);
+                    background: lightgray 50% / cover no-repeat;
+                    // box-shadow: 0px 1px 10px 1px rgba(0, 0, 0, 0.1);
+                    border-radius: 15px;
+                    object-fit: cover;
+                }
+                .cca-info{
+                    // max-width: 300px;
+                    padding: 0 5%;
+                    font-weight: 500;
+
+                    .cca-name {
+                        font-size: 1.7rem;
+                        font-weight: 700;
+                        margin: 20px 0px 10px 0px;
+                    }
+
+                    .cca-email {
+                        font-size: .9rem;
+                        font-weight: 600;
+                        color: rgba(192, 46, 46, 1);
+                        text-decoration: none;
+
+                        .icon {
+                            margin: 0px 7px;
+                            font-size: .8rem;
+                        }
+                    }
+
+                    .cca-desc {
+                        font-size: 1rem;
+                        margin: 25px 0px 0px 0px;
+                        color: rgb(46, 46, 46)
+                    }
+                }
+
+                .cca-members {
+                    margin: 30px 0 15px 0;
+
+                    .heading {
+                        text-transform: uppercase;
+                        font-size: 1rem;
+                        font-weight: 600;
+                        color: #777;
+                    }
+                    .members {
+                        margin-top: 20px;
+
+                        .member-item {
+                            display: inline-block;
+                            width: 170px;
+                            margin: 0px 15px 30px 10px;
+                            border-radius: 15px;
+                        }
+                        .label {
+                            width: 190px;
+                        }
+                    }
+                }
+            }
+
+            .cca-announcement {
+                display: inline-block;
+                width: fit-content;
+                max-width: 300px;
+                margin: auto;
+            }
+
+        }
+    }
+}
+
+
+@media only screen and (max-width: 700px) {
+    #cca {
+        width: 100%;
+        .card {
+            
+            padding: 30px;
+            .container {
+                display: block;
+                .cca-main {
+                    // display: inline-block;
+    
+                    max-width: unset;
+                    .cca-info{
+                        // max-width: 300px;
+                        padding: 0;
+                    }
+
+                    .cca-members {
+                        .members {
+                            .member-item {
+                                display: inline-block;
+                                width: 90%;
+                                margin: 0px 10px 30px 10px;
+                                border-radius: 15px;
+                            }
+                        }
+                    }
+                }
+    
+                .cca-announcement {
+                    // display: inline-block;
+                    // max-width: 300px;
+                    width: 100%;
+                }
+                
+            }
+        }
+    }
+}

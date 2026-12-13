@@ -1,0 +1,20 @@
+.profile-card {
+	position: relative;
+	border-radius: 10px;
+	box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.10);
+	overflow: hidden;
+	aspect-ratio: 3/4;
+
+	.profile-name {
+			background: linear-gradient(180deg, rgba(0, 0, 0, 0.00) 0%, rgba(0, 0, 0, 0.43) 36.46%);
+			text-decoration: none;
+			color: white;
+			text-align: center;
+			padding: 10px 0 7px 0;
+			position: absolute;
+			width: 100%;
+			left: 0;
+			bottom: 0;
+			text-transform: uppercase;
+	}
+}

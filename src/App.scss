@@ -1,0 +1,63 @@
+body {
+    background-color: #F8F8F8;
+    font-family: 'Montserrat', sans-serif;
+} 
+
+.flex {
+    display: flex;
+}
+
+.card {
+    background-color: white;
+    border-radius: 15px;
+    margin: 10px 20px 30px 20px;
+    box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.10);
+}
+// ---------- session-check splash (see AuthSplash in App.js) ----------
+.auth-splash {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #F8F8F8;
+    // Invisible for the first 200ms so a fast session check never flashes anything
+    opacity: 0;
+    animation: auth-splash-in .25s ease-out .2s forwards;
+
+    .auth-splash-inner { text-align: center; }
+    .auth-splash-logo {
+        font-size: 1.6rem;
+        font-weight: 800;
+        letter-spacing: -.02em;
+        span { color: #C02E2E; }
+    }
+    .auth-splash-bar {
+        position: relative;
+        width: 120px;
+        height: 3px;
+        margin: 14px auto 0;
+        border-radius: 3px;
+        background: #e6e6e6;
+        overflow: hidden;
+
+        span {
+            position: absolute;
+            inset: 0;
+            width: 40%;
+            border-radius: 3px;
+            background: #C02E2E;
+            animation: auth-splash-slide 1s ease-in-out infinite;
+        }
+    }
+}
+
+@keyframes auth-splash-in { to { opacity: 1; } }
+@keyframes auth-splash-slide {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(250%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-splash { animation-delay: 0s; }
+    .auth-splash .auth-splash-bar span { animation-duration: 2.5s; }
+}

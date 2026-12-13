@@ -1,0 +1,39 @@
+.middle-panel {
+	width: 100%;
+
+    .card {
+        padding: 40px;
+
+        .edit-section {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+
+            img {
+                width: 140px;
+                height: 140px;
+                object-fit: cover;
+                border-radius: 15px;
+            }
+
+            .heading {
+                margin-top: 15px;
+                font-weight: 600;
+                font-size: 1.2rem;
+                margin-bottom: 10px;
+
+                p {
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                    margin-top: 5px;
+                }
+            }
+
+            textarea {
+                height: 250px;
+                width: 100%;
+                resize: none;
+            }
+        }
+    }
+}

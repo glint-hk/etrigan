@@ -1,0 +1,21 @@
+.dropdown {
+    border-radius: 10px;
+
+    .dropdown-header {
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background-color 0.3s;
+    }
+
+    .dropdown-content {
+        padding: 10px 0;
+    }
+
+    &:hover {
+        .dropdown-header {
+            color: #c02e2e !important;
+        }
+    }
+}

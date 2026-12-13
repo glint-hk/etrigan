@@ -1,0 +1,43 @@
+.accordion {
+	.accordion-header {
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		position: relative;
+        cursor: pointer;
+
+		h2 {
+			font-size: 1.2rem;
+			font-weight: 600;
+		}
+
+		span {
+			position: absolute;
+			right: 5px;
+			font-size: 1.2rem;
+		}
+		.arrow-up {
+			top: 5px;
+		}
+		.arrow-down {
+			top: -5px;
+		}
+	}
+	.accordion-body {
+		padding: 15px;
+	}
+}
+
+@media only screen and (max-width: 1024px) {
+    #etrigan {
+		.main {
+			.middle {
+                .accordion {
+                    .accordion-header {
+                        h2 { font-size: 1.1rem; }
+                    }
+                }
+            }
+        }
+    }
+}

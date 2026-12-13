@@ -1,0 +1,979 @@
+$accent: #C02E2E;
+$muted: #777;
+$field: #e2e2e2;
+
+#ead {
+    width: 100%;
+
+    .card {
+        padding: 32px 36px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 4px 0 6px;
+    }
+
+    .muted { color: $muted; font-size: .9rem; line-height: 1.4; }
+    .small { font-size: .8rem; }
+    .muted a { color: $muted; text-decoration: none; }
+    .muted a:hover { color: $accent; }
+
+    .ead-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    .ead-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .ead-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 12px;
+        border: none;
+        background: #f1f1f1;
+        color: #333;
+        font-family: 'Montserrat', sans-serif;
+        font-size: .8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color .15s;
+
+        &:hover { background: #e2e2e2; }
+        &:disabled { opacity: .6; cursor: default; }
+
+        &.primary {
+            background: #525252;
+            color: #fff;
+            &:hover { background: #8d4b4b; }
+        }
+    }
+
+    // ---------- list ----------
+    .ead-empty {
+        text-align: center;
+        padding: 30px 10px;
+        p:first-child { font-weight: 600; margin-bottom: 6px; }
+    }
+
+    .ead-list-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 0;
+        border-top: 1px solid #ececec;
+        flex-wrap: wrap;
+
+        h3 { margin: 6px 0 4px; font-size: 1.05rem; }
+    }
+
+    .ead-list-main { flex: 1 1 260px; min-width: 0; }
+
+    .ead-list-side {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+    }
+
+    .ead-chip {
+        display: inline-block;
+        font-size: .65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        padding: 3px 8px;
+        border-radius: 6px;
+        background: #f1e4e4;
+        color: $accent;
+
+        &.reimbursement { background: #e6edf3; color: #2e5f8a; }
+    }
+
+    .ead-status {
+        font-family: 'Montserrat', sans-serif;
+        font-size: .75rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        padding: 6px 8px;
+        background: #f1f1f1;
+        cursor: pointer;
+
+        &.submitted { background: #fff3d6; }
+        &.approved { background: #dff3e3; }
+        &.rejected { background: #f8dada; }
+    }
+
+    // "Please visit the SA Office in person" reminder on submitted forms
+    .ead-visit {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: #fff6e0;
+        border: 1px solid #f0d9a0;
+        color: #5a4512;
+        font-size: .8rem;
+        line-height: 1.45;
+
+        svg { margin-top: 3px; color: #b07d10; }
+        div { display: flex; flex-direction: column; gap: 2px; }
+
+        &.done {
+            background: #e7f5ea;
+            border-color: #b9dfc2;
+            color: #1f5c32;
+            svg { color: #2e8a4a; }
+        }
+    }
+
+    .ead-sa-summary { margin: 8px 0 0; color: #444; }
+    .ead-met-badge { color: #2e8a4a; font-weight: 600; }
+    .ead-section-title {
+        font-size: .8rem;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+        color: $accent;
+        margin: 0 0 10px;
+    }
+
+    // ---------- attachments ----------
+    .ead-attachments {
+        ul { list-style: none; margin: 0 0 10px; padding: 0; }
+        li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: .85rem;
+            > svg { color: $accent; }
+        }
+        .att-kind {
+            font-size: .7rem;
+            font-weight: 600;
+            background: #f1f1f1;
+            border-radius: 6px;
+            padding: 2px 6px;
+            white-space: nowrap;
+        }
+        .att-name {
+            flex: 1;
+            min-width: 0;
+            text-align: left;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        button.link {
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            color: #444;
+            font: inherit;
+            &:hover { color: $accent; }
+            &.danger:hover { color: $accent; }
+        }
+    }
+    .ead-attach-add {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        select { width: auto; min-width: 200px; }
+    }
+
+    // ---------- SA Office record ----------
+    .ead-sa-record {
+        margin: 18px 0;
+        padding: 14px 16px;
+        border: 1px solid #ececec;
+        border-radius: 10px;
+        background: #fafafa;
+        h2 { margin-top: 0; }
+    }
+    .ead-iom {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 12px;
+        margin: 10px 0;
+        .form-element { display: flex; flex-direction: column; gap: 4px; min-width: 160px; }
+        label { font-size: .75rem; font-weight: 600; }
+        .full { width: 100%; margin: 0; }
+    }
+
+    .ead-icon-actions {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+
+        a, button {
+            font-family: 'Montserrat', sans-serif;
+            font-size: .75rem;
+            font-weight: 600;
+            color: #444;
+            text-decoration: none;
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            &:hover { color: $accent; }
+        }
+        .danger:hover { color: $accent; }
+    }
+
+    // ---------- form ----------
+    .ead-form {
+        section {
+            border-top: 1px solid #ececec;
+            padding-top: 14px;
+            margin-top: 14px;
+        }
+
+        h2 {
+            font-size: .8rem;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            color: $accent;
+            margin: 4px 0 0;
+        }
+
+        textarea.basic {
+            resize: vertical;
+            font-family: Montserrat;
+            font-size: 1rem;
+            padding: 12px;
+            background-color: $field;
+            border-radius: 10px;
+            border: none;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        select.basic {
+            font-family: Montserrat;
+            font-size: 1rem;
+            padding: 12px;
+            background-color: $field;
+            border-radius: 10px;
+            border: none;
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+
+    .ead-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 20px;
+
+        > * { min-width: 0; }
+    }
+
+    .ead-hint {
+        color: $muted;
+        font-size: .78rem;
+        margin: 6px 3px 0;
+        line-height: 1.4;
+    }
+
+    .ead-warn {
+        color: #9a5b00;
+        background: #fff3d6;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: .8rem;
+        margin: 8px 0;
+    }
+
+    .ead-words {
+        font-size: .85rem;
+        font-weight: 600;
+        margin: 10px 3px 4px;
+    }
+
+    .ead-table-label {
+        display: block;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: $muted;
+        font-size: .85rem;
+        margin: 18px 3px 8px;
+    }
+
+    .ead-table-wrap {
+        overflow-x: auto;
+        margin-top: 12px;
+    }
+
+    .ead-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 6px;
+        font-size: .8rem;
+        min-width: 560px;
+
+        th {
+            text-align: left;
+            color: $muted;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: .7rem;
+        }
+
+        td:first-child { color: $muted; width: 20px; }
+
+        .basic {
+            font-family: Montserrat;
+            font-size: .85rem;
+            padding: 9px 10px;
+            background-color: $field;
+            border-radius: 8px;
+            border: none;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        tfoot td {
+            font-weight: 700;
+            padding: 6px 10px;
+        }
+    }
+
+    .ead-remove {
+        background: none;
+        border: none;
+        color: #999;
+        cursor: pointer;
+        padding: 4px;
+        &:hover { color: $accent; }
+    }
+
+    .ead-add {
+        margin: 6px 0 0 6px;
+        background: none;
+        border: 1px dashed #bbb;
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: .75rem;
+        font-weight: 600;
+        color: #555;
+        cursor: pointer;
+        &:hover { border-color: $accent; color: $accent; }
+    }
+
+    .ead-check {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        font-size: .9rem;
+        margin: 18px 3px 6px;
+        cursor: pointer;
+        input { width: 18px; height: 18px; accent-color: $accent; }
+    }
+
+    .ead-submit {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 28px;
+        flex-wrap: wrap;
+    }
+
+    // ---------- print view ----------
+    .ead-print-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 18px 24px;
+        .full { width: 100%; margin: 0; }
+    }
+
+    .ead-paper {
+        padding: 40px 48px;
+    }
+
+    .sheet {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 12pt;
+        line-height: 1.45;
+        color: #000;
+
+        p { margin: 6px 0; }
+        .center { text-align: center; }
+
+        h2 {
+            font-size: 12pt;
+            text-decoration: underline;
+            margin: 14px 0 4px;
+        }
+
+        .blank {
+            display: inline-block;
+            border-bottom: 1px dotted #000;
+        }
+    }
+
+    .sheet-title {
+        text-align: center;
+        font-size: 14pt;
+        text-decoration: underline;
+        margin: 0 0 16px;
+    }
+
+    .sheet-to {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+    }
+
+    .sheet-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 8px 0;
+        font-size: 11pt;
+
+        th, td {
+            border: 1px solid #000;
+            padding: 4px 6px;
+            vertical-align: top;
+            height: 1.4em;
+        }
+        th { background: #f2f2f2; text-align: center; }
+        .num { text-align: right; white-space: nowrap; }
+        .total td { font-weight: 700; }
+        .tall-row td { height: 3.2em; }
+    }
+
+    .sheet-note {
+        font-size: 9.5pt;
+        font-style: italic;
+    }
+
+    .sheet-label {
+        font-weight: 700;
+        margin-top: 22px !important;
+    }
+
+    .sheet-signs {
+        display: grid;
+        gap: 24px;
+        margin-top: 18px;
+        page-break-inside: avoid;
+
+        &.three { grid-template-columns: repeat(3, 1fr); }
+        &.two { grid-template-columns: repeat(2, 1fr); }
+
+        p { margin: 2px 0; }
+        .sign-line {
+            border-bottom: 1px solid #000;
+            height: 40px;
+            margin: 4px 0 6px;
+            &.tall { height: 70px; }
+        }
+    }
+
+    .sheet-office {
+        border: 1px solid #000;
+        padding: 10px 14px;
+        margin-top: 30px;
+        p { margin: 8px 0; }
+    }
+
+    .page-break {
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 2px dashed #ccc;
+    }
+}
+
+// ---------- phones & small tablets ----------
+@media only screen and (max-width: 700px) {
+    #ead {
+        .card {
+            margin: 8px 16px 20px;
+            padding: 22px 16px;
+            border-radius: 14px;
+        }
+
+        h1 { font-size: 1.25rem; }
+        .muted { font-size: .85rem; }
+
+        // 16px text stops iOS Safari from zooming into fields on focus
+        .basic, select.basic, textarea.basic, .ead-table .basic { font-size: 16px !important; }
+
+        .ead-header { margin-bottom: 14px; }
+        .ead-actions {
+            width: 100%;
+            flex-direction: column;
+            .ead-btn { justify-content: center; width: 100%; box-sizing: border-box; }
+        }
+
+        .ead-btn { padding: 12px 16px; min-height: 44px; }
+
+        // list
+        .ead-list-item { gap: 10px; }
+        .ead-list-side {
+            width: 100%;
+            align-items: stretch;
+        }
+        .ead-status { width: 100%; padding: 10px; font-size: .85rem; }
+        .ead-icon-actions {
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            a, button {
+                flex: 1 1 auto;
+                text-align: center;
+                padding: 10px 8px;
+                border-radius: 10px;
+                background: #f4f4f4;
+                font-size: .78rem;
+            }
+            .danger { flex: 0 0 44px; }
+        }
+
+        // form
+        .ead-grid { grid-template-columns: 1fr; }
+        .form-element-container { margin: 10px 0; }
+        .ead-form section { padding-top: 12px; margin-top: 12px; }
+
+        // Tables become one card per row, each field labelled
+        .ead-table-wrap { overflow: visible; margin-top: 8px; }
+        .ead-table.stackable {
+            min-width: 0;
+            border-spacing: 0;
+            display: block;
+
+            thead { display: none; }
+            tbody, tfoot { display: block; }
+
+            tbody tr {
+                position: relative;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px 10px;
+                padding: 34px 12px 12px;
+                margin-bottom: 10px;
+                border-radius: 12px;
+                background: #f7f7f7;
+                border: 1px solid #ececec;
+            }
+
+            td {
+                display: block;
+                min-width: 0;
+                padding: 0;
+            }
+
+            td[data-label]::before {
+                content: attr(data-label);
+                display: block;
+                margin: 0 0 4px 2px;
+                font-size: .66rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: .03em;
+                color: $muted;
+            }
+
+            // Every field spans the card; only the approval form's two amounts share a row
+            td[data-label] { grid-column: 1 / -1; }
+            td[data-label^="Estimated"], td[data-label^="Advance"] { grid-column: auto; }
+
+            .basic { background: #fff; border: 1px solid #e2e2e2; padding: 11px 12px; }
+
+            td.row-no {
+                position: absolute;
+                top: 10px; left: 12px;
+                width: auto;
+                font-size: .7rem;
+                font-weight: 700;
+                color: $accent;
+                &::before { content: "Row "; }
+            }
+            td.row-remove {
+                position: absolute;
+                top: 4px; right: 4px;
+                .ead-remove { width: 36px; height: 36px; font-size: 1rem; }
+            }
+
+            tfoot tr {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px 16px;
+                padding: 12px;
+                border-radius: 12px;
+                background: #f1e4e4;
+            }
+            tfoot td { padding: 0; font-size: .9rem; }
+            tfoot td.row-no, tfoot td.row-pad { display: none; }
+            tfoot td.total-label { width: 100%; text-transform: uppercase; font-size: .72rem; color: $accent; }
+            tfoot td[data-label]::before { display: inline; margin-right: 6px; }
+        }
+
+        .ead-add { width: 100%; padding: 12px; margin: 4px 0 0; font-size: .8rem; }
+        .ead-check { margin: 16px 2px 6px; }
+
+        // Save bar stays in reach at the bottom of the screen (one compact row;
+        // "Cancel" is dropped here since the back link sits at the top of the form)
+        .ead-submit {
+            position: sticky;
+            bottom: 0;
+            z-index: 5;
+            margin: 20px -16px -22px;
+            padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+            background: rgba(255, 255, 255, .96);
+            backdrop-filter: blur(6px);
+            border-top: 1px solid #ececec;
+            border-radius: 0 0 14px 14px;
+            box-shadow: 0 -6px 16px -10px rgba(0, 0, 0, .18);
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 8px;
+
+            a.ead-btn { display: none; }
+            .ead-btn { justify-content: center; padding: 12px 8px; font-size: .75rem; }
+        }
+
+        // print preview reflows to the screen width
+        .ead-print-toolbar {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 16px;
+        }
+        .ead-paper { padding: 20px 14px; }
+        .sheet { font-size: 10.5pt; }
+        .sheet-title { font-size: 12pt; }
+        .sheet-to { flex-direction: column; gap: 8px; }
+        .sheet-table {
+            font-size: 9pt;
+            table-layout: fixed;
+            th, td { padding: 3px 4px; word-break: break-word; }
+            .num { white-space: normal; }
+        }
+        .sheet-signs.three, .sheet-signs.two { grid-template-columns: 1fr; gap: 10px; }
+        .sheet-office p { font-size: 9.5pt; }
+    }
+}
+
+@media only screen and (max-width: 380px) {
+    #ead .ead-table.stackable tbody tr { grid-template-columns: 1fr; }
+}
+
+// Date inputs: iOS Safari gives them an intrinsic min-width and ignores width:100%,
+// so they overflowed their box. Reset the native sizing everywhere.
+#ead input[type="date"].basic {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 46px;
+    line-height: 1.3;
+    text-align: left;
+    background-clip: padding-box;
+}
+#ead .ead-table input[type="date"].basic { min-height: 40px; }
+#ead input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+#ead input[type="date"]::-webkit-calendar-picker-indicator { margin-left: 6px; cursor: pointer; }
+
+// ProfilePage.scss styles `#etrigan .main .middle h1/h2` for every page on mobile
+// (CRA bundles all CSS globally). Out-rank it so EAD headings keep their own sizes.
+#etrigan #ead {
+    h1 { font-size: 1.5rem; }
+    .ead-form h2 { font-size: .8rem; margin: 4px 0 0; }
+    .ead-list-item h3 { font-size: 1.05rem; }
+    .sheet h2 { font-size: 12pt; }
+    .sheet-title { font-size: 14pt; }
+}
+
+@media only screen and (max-width: 700px) {
+    #etrigan #ead {
+        h1 { font-size: 1.25rem; line-height: 1.25; }
+        .sheet-title { font-size: 12pt; }
+    }
+}
+
+@media print {
+    @page { size: A4; margin: 15mm; }
+
+    #navbar, .left-panel, .footer-panel, .no-print, .Toastify { display: none !important; }
+
+    body { background: #fff !important; }
+
+    #etrigan {
+        padding-top: 0 !important;
+        .main { max-width: none !important; display: block !important; }
+        .main .middle { width: 100% !important; display: block !important; }
+    }
+
+    #ead {
+        .card { box-shadow: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+        .ead-paper { padding: 0 !important; }
+        .page-break {
+            page-break-before: always;
+            break-before: page;
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+        .sheet-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+}
+
+// ---------- approval workflow ----------
+$ok: #1F6F43;
+$warn: #9a6a00;
+
+#ead {
+    .ead-list-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    .ead-state {
+        display: inline-block;
+        font-size: .65rem;
+        font-weight: 700;
+        letter-spacing: .03em;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border-radius: 6px;
+        background: #efefef;
+        color: #555;
+
+        &.pending_secretary, &.pending_treasurer { background: #fff3d6; color: $warn; }
+        &.pending_sa { background: #e3f0ff; color: #2e5f8a; }
+        &.received { background: #dff3e3; color: $ok; }
+        &.rejected { background: #f8dada; color: $accent; }
+    }
+
+    .ead-where { margin: 6px 0 0; color: #555; }
+
+    // Submitted → Secretary → Treasurer → SA Office
+    .ead-progress {
+        list-style: none;
+        display: flex;
+        padding: 0;
+        margin: 12px 0 0;
+        max-width: 520px;
+
+        li {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-align: center;
+            font-size: .68rem;
+            font-weight: 600;
+            color: #999;
+
+            &:not(:first-child)::before {
+                content: "";
+                position: absolute;
+                top: 11px;
+                right: 50%;
+                width: 100%;
+                height: 2px;
+                background: #e2e2e2;
+                z-index: 0;
+            }
+            &.done:not(:first-child)::before, &.current:not(:first-child)::before { background: $ok; }
+        }
+
+        .dot {
+            position: relative;
+            z-index: 1;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #e9e9e9;
+            color: #777;
+            font-size: .65rem;
+        }
+        li.done { color: $ok; .dot { background: $ok; color: #fff; } }
+        li.current { color: $warn; .dot { background: #fff3d6; color: $warn; box-shadow: 0 0 0 2px $warn; } }
+        &.is-rejected li.todo .dot { background: #f8dada; color: $accent; }
+        .label { line-height: 1.2; }
+    }
+
+    .ead-returned {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #fdf0f0;
+        border-left: 3px solid $accent;
+        font-size: .85rem;
+    }
+
+    .ead-icon-actions button.link:disabled { opacity: .5; }
+
+    // ---------- timeline ----------
+    .ead-timeline {
+        list-style: none;
+        padding: 0;
+        margin: 10px 0 0;
+
+        li {
+            display: flex;
+            gap: 12px;
+            padding: 10px 0;
+            border-top: 1px solid #f0f0f0;
+            &:first-child { border-top: none; }
+        }
+        .icon {
+            flex: 0 0 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: .75rem;
+            background: #eef5f0;
+            color: $ok;
+        }
+        li.rejected .icon { background: #fbe3e3; color: $accent; }
+        li.submitted .icon { background: #eef0f5; color: #2e5f8a; }
+        p { margin: 0; }
+        .what { font-size: .88rem; }
+        .comment { margin-top: 4px; font-size: .85rem; font-style: italic; color: #444; }
+    }
+
+    .ead-status-card { padding-top: 20px; padding-bottom: 20px; }
+
+    // ---------- inbox ----------
+    .ead-tabs {
+        display: flex;
+        gap: 6px;
+        border-bottom: 1px solid #ececec;
+        margin-bottom: 6px;
+
+        button {
+            font-family: 'Montserrat', sans-serif;
+            font-size: .8rem;
+            font-weight: 700;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 10px 12px;
+            color: #777;
+            cursor: pointer;
+            &.active { color: #222; border-bottom-color: $accent; }
+        }
+        .count { display: inline-block; min-width: 18px; padding: 1px 6px; margin-left: 4px; border-radius: 9px; background: #f1f1f1; font-size: .7rem; }
+    }
+
+    .ead-inbox-heading { font-size: .95rem; margin: 18px 0 4px; }
+
+    .ead-inbox-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 12px;
+        margin: 6px -12px 0;
+        border-radius: 12px;
+        color: inherit;
+        text-decoration: none;
+        transition: background-color .15s;
+
+        h3 { margin: 6px 0 2px; font-size: 1rem; }
+        &:hover { background: #f7f7f7; }
+        &.is-mine { background: #fffaf0; &:hover { background: #fff3dc; } }
+    }
+    .ead-inbox-main { min-width: 0; }
+    .ead-inbox-amount { font-weight: 700; white-space: nowrap; }
+    .ead-retention { margin-top: 20px; }
+
+    // ---------- review ----------
+    .ead-review-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+    .ead-review-panel h2 { font-size: 1rem; margin: 24px 0 4px; }
+
+    .ead-decision { margin-top: 18px; }
+    .ead-behalf {
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #fff7e6;
+        font-size: .85rem;
+        margin: 0 0 12px;
+    }
+    .ead-decision-box {
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid #e5e5e5;
+        background: #fafafa;
+
+        label { display: block; font-weight: 700; font-size: .85rem; margin-bottom: 6px; }
+        .req { color: $accent; font-weight: 600; }
+        textarea { width: 100%; box-sizing: border-box; font-family: 'Montserrat', sans-serif; font-size: .9rem; }
+        .ead-actions { margin-top: 10px; justify-content: flex-end; }
+        &.reject { border-color: #f0c4c4; background: #fff8f8; }
+        &.approve, &.receive { border-color: #cfe6d6; background: #f7fcf8; }
+    }
+    .ead-btn.approve { background: $ok; color: #fff; &:hover { background: darken($ok, 6%); } }
+    .ead-btn.reject { background: #fbe3e3; color: $accent; &:hover { background: #f6cfcf; } }
+    .ead-btn.reject:disabled, .ead-btn.approve:disabled { opacity: .55; }
+    .ead-noaction { margin-top: 14px; }
+
+    // digital approval in the signature box
+    .sign-stamp {
+        display: flex;
+        flex-direction: column;
+        min-height: 40px;
+        margin: 4px 0 6px;
+        padding: 4px 6px;
+        border-bottom: 1px solid #000;
+        font-size: 7.5pt;
+        font-style: italic;
+        line-height: 1.3;
+        color: $ok;
+        word-break: break-word;
+    }
+}
+
+@media only screen and (max-width: 700px) {
+    #etrigan #ead {
+        .ead-progress { max-width: none; li { font-size: .6rem; } }
+        .ead-inbox-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+        .ead-review-head .ead-actions { width: 100%; }
+        .ead-decision-box .ead-actions { flex-direction: column-reverse; }
+    }
+}
+
+@media print {
+    #ead .ead-review-panel { display: none !important; }
+    #ead .sign-stamp { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

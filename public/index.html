@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Search results: title + description + canonical address -->
+  <title>Etrigan – IIM Lucknow Student Portal</title>
+  <meta name="description" content="Etrigan is the IIM Lucknow student portal by Team SynapsE: student directory, committees and clubs, birthdays and online EAD forms." />
+  <link rel="canonical" href="https://teamsynapse.app/etrigan/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="application-name" content="Etrigan" />
+  <meta name="apple-mobile-web-app-title" content="Etrigan" />
+  <meta name="theme-color" content="#C02E2E" />
+
+  <!-- Icons (Google needs a square icon whose size is a multiple of 48px) -->
+  <link rel="icon" type="image/png" sizes="96x96" href="%PUBLIC_URL%/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="%PUBLIC_URL%/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="%PUBLIC_URL%/logo192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png" />
+
+  <!-- Link previews (WhatsApp, LinkedIn, Slack, X/Twitter, …) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Etrigan" />
+  <meta property="og:title" content="Etrigan – IIM Lucknow Student Portal" />
+  <meta property="og:description" content="Student directory, committees and clubs, birthdays and online EAD forms for IIM Lucknow. Built by Team SynapsE." />
+  <meta property="og:url" content="https://teamsynapse.app/etrigan/" />
+  <meta property="og:image" content="https://teamsynapse.app/etrigan/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Etrigan – IIM Lucknow student portal by Team SynapsE" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Etrigan – IIM Lucknow Student Portal" />
+  <meta name="twitter:description" content="Student directory, committees and clubs, birthdays and online EAD forms for IIM Lucknow." />
+  <meta name="twitter:image" content="https://teamsynapse.app/etrigan/og-image.png" />
+
+  <!-- Structured data: lets Google show "Etrigan" as the site name. "Etrigan 3.0" stays only as a hidden
+       alternate name, so searches for the old name still match -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://teamsynapse.app/etrigan/#website",
+        "name": "Etrigan",
+        "alternateName": ["Etrigan IIM Lucknow", "Etrigan IIML", "Etrigan 3.0"],
+        "url": "https://teamsynapse.app/etrigan/",
+        "inLanguage": "en-IN",
+        "publisher": { "@id": "https://teamsynapse.app/#team-synapse" }
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Etrigan",
+        "alternateName": "Etrigan 3.0",
+        "url": "https://teamsynapse.app/etrigan/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "description": "IIM Lucknow student portal: student directory, committees and clubs, birthdays and online EAD forms.",
+        "image": "https://teamsynapse.app/etrigan/og-image.png",
+        "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
+        "creator": { "@id": "https://teamsynapse.app/#team-synapse" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://teamsynapse.app/#team-synapse",
+        "name": "Team SynapsE",
+        "url": "https://teamsynapse.app/",
+        "logo": "https://teamsynapse.app/etrigan/images/logo.png",
+        "sameAs": ["https://iiml-team-synapse.github.io/team-synapse"],
+        "parentOrganization": { "@type": "CollegeOrUniversity", "name": "Indian Institute of Management Lucknow", "url": "https://www.iiml.ac.in/" }
+      }
+    ]
+  }
+  </script>
+  <!--
+      manifest.json provides metadata used when your web app is installed on a
+      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
+    -->
+  <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+  <!--
+      Notice the use of %PUBLIC_URL% in the tags above.
+      It will be replaced with the URL of the `public` folder during the build.
+      Only files inside the `public` folder can be referenced from the HTML.
+
+      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
+      work correctly both with client-side routing and a non-root public URL.
+      Learn how to configure a non-root public URL by running `npm run build`.
+    -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <noscript>
+    <h1>Etrigan – IIM Lucknow Student Portal</h1>
+    <p>Etrigan is the IIM Lucknow student portal by Team SynapsE: student directory,
+      committees and clubs, birthdays and online EAD forms. Sign in with your @iiml.ac.in Google account.</p>
+    <p>Please enable JavaScript to use Etrigan.</p>
+  </noscript>
+  <div id="root"></div>
+  <!--
+      This HTML file is a template.
+      If you open it directly in the browser, you will see an empty page.
+
+      You can add webfonts, meta tags, or analytics to this file.
+      The build step will place the bundled scripts into the <body> tag.
+
+      To begin the development, run `npm start` or `yarn start`.
+      To create a production bundle, use `npm run build` or `yarn build`.
+    -->
+</body>
+
+</html>

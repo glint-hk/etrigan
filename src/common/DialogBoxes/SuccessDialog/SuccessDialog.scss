@@ -1,0 +1,41 @@
+.backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; 
+    
+    .success-modal {
+      background: #fff;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      text-align: center;
+      z-index: 1001; 
+      font-family: 'Montserrat', sans-serif;
+  
+      h2 {
+        color: #3c763d;
+        margin-bottom: 20px;
+      }
+  
+      button {
+        margin-top: 15px;
+        padding: 15px 25px;
+        border: none;
+        background-color: #3c763d;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        font-family: 'Montserrat', sans-serif;
+        text-transform: uppercase;
+        font-weight: 600;
+      }
+    }
+  }
+  

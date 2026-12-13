@@ -1,0 +1,60 @@
+.middle {
+    width: 75%;
+    // margin: auto;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+
+    .middle-panel-home {
+        width: 67%;
+        height: 100%;
+
+        .events-carousal {
+            width: calc(100% - 40px);
+            overflow: hidden;
+            border-radius: 15px;
+            margin: 10px 20px 30px 20px;
+            box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.10);
+        }
+    }
+
+    .right-panel-home {
+        width: 33%;
+    }
+
+    .w-67 {
+        width: 67%;
+    }
+}
+
+@media only screen and (max-width: 1024px) {
+
+    #etrigan {
+        .main {
+            .middle {
+                width: 100%;
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 700px) {
+
+    #etrigan {
+        .main {
+            .middle {
+                display: block;
+                width: 100%;
+
+                // max-width: 768px;
+                .middle-panel-home {
+                    width: 100%;
+                }
+
+                .right-panel-home {
+                    width: 100%;
+                }
+            }
+        }
+    }
+}

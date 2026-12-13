@@ -1,0 +1,88 @@
+.carousel {
+	position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+	
+	.control {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		background-color: transparent;
+		border: none;
+		cursor: pointer;
+		z-index: 5;
+        color: #1f1f1f;
+        opacity: 20%;
+        transition: opacity .5s ease;
+	}
+
+    .control:hover {
+        opacity: 100%;
+    }
+
+	.prev {
+		left: 12px;
+	}
+
+	.next {
+		right: 12px;
+	}
+
+	.pagination {
+		position: absolute;
+		bottom: 35px;
+		left: 50%;
+		transform: translateX(-50%);
+		display: flex;
+        z-index: 2;
+
+		.dot {
+			padding: 4px;
+            opacity: 80%;
+			margin: 0 2px;
+			border: none;
+			border-radius: 50%;
+			background-color: #ececec;
+			cursor: pointer;
+		}
+
+        .dot:hover {
+            opacity: 100%;
+        }
+
+		.dot.active {
+			background-color: #1f1f1f;
+		}
+	}
+}
+
+.carousel::before {
+    content: '';
+    position: absolute;
+    top: 0; 
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        to right, 
+        rgba(0, 0, 0, 0.6) 0%,    
+        rgba(0, 0, 0, 0.00) 50%,  
+        rgba(0, 0, 0, 0.6) 100%   
+    );
+    transition: opacity 3s ease;
+    opacity: 0; // Initially hidden
+}
+
+.slides {
+	position: relative;
+    z-index: 1;
+}
+
+.slide {
+	transition: opacity 3s ease;
+	opacity: 0;
+}
+
+.slide.active {
+    opacity: 1;
+}

@@ -1,0 +1,404 @@
+// Etrigan sign-in: the portal's own light palette (off-white, white cards, dark grey text,
+// a little red), with a soft, calm hint of Etrigan's fire: pale warm glows, a faint rune ring
+// and a few slow embers behind a frosted white glass card.
+// Everything that moves animates transform/opacity only, so it stays on the GPU.
+$accent: #C02E2E;
+$accent-dark: #8d4b4b;
+$ink: #222;
+$text: #444;
+$muted: #777;
+$page: #F8F8F8;
+$ease: cubic-bezier(.22, .61, .36, 1);
+
+// Higher specificity than the global `#login { padding-top }` rule in components/index.scss
+#login.login-page {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh; // small viewport unit: doesn't jump when the mobile URL bar hides
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    box-sizing: border-box;
+    isolation: isolate;
+    color: $ink;
+    background: $page;
+
+    * { box-sizing: border-box; }
+
+    // ---------- backdrop ----------
+    .login-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+        contain: strict;
+        background: linear-gradient(180deg, #fbfafa 0%, $page 55%, #f6efee 100%);
+    }
+
+    // Pale, warm glows low on the page: a quiet reminder of fire, not a blaze
+    .flame {
+        position: absolute;
+        bottom: -32vh;
+        border-radius: 50%;
+        will-change: transform, opacity;
+    }
+    .flame-a {
+        left: -12vw; width: 64vw; height: 64vh;
+        background: radial-gradient(closest-side, rgba($accent, .14), rgba($accent, .05) 55%, rgba($accent, 0));
+        animation: login-flame 14s ease-in-out infinite;
+    }
+    .flame-b {
+        right: -14vw; width: 70vw; height: 70vh;
+        background: radial-gradient(closest-side, rgba($accent-dark, .14), rgba($accent-dark, .04) 55%, rgba($accent-dark, 0));
+        animation: login-flame 18s ease-in-out -6s infinite reverse;
+    }
+    .flame-c {
+        left: 28vw; width: 44vw; height: 50vh;
+        background: radial-gradient(closest-side, rgba(#e0855a, .12), rgba(#e0855a, .03) 60%, rgba(#e0855a, 0));
+        animation: login-flame 12s ease-in-out -3s infinite;
+    }
+
+    // A faint rune ring turning very slowly behind the card
+    .sigil {
+        position: absolute;
+        top: 50%; left: 50%;
+        width: min(780px, 150vw);
+        height: min(780px, 150vw);
+        margin: calc(min(780px, 150vw) / -2) 0 0 calc(min(780px, 150vw) / -2);
+        will-change: transform;
+        animation: login-turn 160s linear infinite;
+
+        circle { fill: none; }
+        .sigil-outer { stroke: rgba(0, 0, 0, .07); stroke-width: 1.2; stroke-dasharray: 2 10; }
+        .sigil-mid { stroke: rgba($accent, .12); stroke-width: .8; stroke-dasharray: 26 7 4 7; }
+        .sigil-inner { stroke: rgba(0, 0, 0, .05); stroke-width: .6; stroke-dasharray: 1 6; }
+    }
+
+    // "ETRIGAN" in runes, turning with the ring
+    .sigil-runes {
+        path { fill: none; stroke: rgba($accent-dark, .32); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+        .rune-dot { fill: rgba($accent, .3); }
+    }
+
+    // Pale flame silhouettes along the bottom edge, swaying slowly from their base
+    .flame-line {
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        width: 100%;
+        height: 18vh;
+        min-height: 110px;
+        max-height: 200px;
+        opacity: .8;
+
+        .tongue {
+            fill: url(#login-flame-fill);
+            transform-box: fill-box;
+            transform-origin: 50% 100%;
+            will-change: transform;
+            animation: login-tongue 9s ease-in-out infinite;
+        }
+        .t2 { animation-duration: 11s; animation-delay: -4s; }
+        .t3 { animation-duration: 10s; animation-delay: -2s; }
+        .t4 { animation-duration: 12s; animation-delay: -7s; }
+    }
+
+    // A few soft embers drifting up slowly
+    .embers span {
+        position: absolute;
+        bottom: -20px;
+        left: var(--x);
+        width: var(--s);
+        height: var(--s);
+        border-radius: 50%;
+        background: rgba($accent, .55);
+        box-shadow: 0 0 6px 1px rgba($accent, .25);
+        opacity: 0;
+        will-change: transform, opacity;
+        // Twice as slow as their listed duration: calm, not busy
+        animation: login-ember calc(var(--t) * 2) linear var(--d) infinite;
+    }
+    // Only every other ember, so there are just a handful on screen
+    .embers span:nth-child(even) { display: none; }
+
+    .vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at center, rgba($page, 0) 50%, rgba($page, .6) 100%);
+    }
+
+    // ---------- frosted white glass card ----------
+    .login-card {
+        position: relative;
+        width: 100%;
+        max-width: 420px;
+        margin: 0;
+        padding: 42px 38px 26px;
+        border-radius: 24px;
+        overflow: hidden;
+        font-size: .85rem;
+        color: $ink;
+        background: linear-gradient(160deg, rgba(255, 255, 255, .86) 0%, rgba(255, 255, 255, .7) 100%);
+        border: 1px solid rgba(255, 255, 255, .9);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
+        backdrop-filter: blur(18px) saturate(140%);
+        box-shadow:
+            0 24px 60px -20px rgba(80, 30, 30, .22),
+            0 2px 8px rgba(0, 0, 0, .04),
+            inset 0 1px 0 rgba(255, 255, 255, .9);
+        // Hidden until its fonts are ready, then one entrance for the whole card
+        opacity: 0;
+
+        &.is-ready { animation: login-card-in .5s $ease both; }
+
+        // Browsers without backdrop blur get a solid white card
+        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+            background: #fff;
+        }
+    }
+
+    // Thin warm line along the top edge, like the portal's red accent
+    .card-edge {
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 4px;
+        overflow: hidden;
+        background: linear-gradient(90deg, rgba($accent, .0), rgba($accent, .85) 30%, rgba($accent-dark, .85) 70%, rgba($accent-dark, 0));
+
+        // An ember of light running along the edge every few seconds
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0; bottom: 0; left: 0;
+            width: 30%;
+            background: linear-gradient(90deg, rgba(255, 200, 150, 0), rgba(255, 214, 170, .95), rgba(255, 200, 150, 0));
+            transform: translate3d(-110%, 0, 0);
+            will-change: transform;
+            animation: login-shimmer 7s ease-in-out 1.2s infinite;
+        }
+    }
+
+    .brand {
+        text-align: center;
+
+        // The Etrigan emblem as a round seal with a slow, breathing ember glow
+        .seal {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px #fff, 0 0 0 4px rgba($accent, .18), 0 8px 22px -8px rgba($accent-dark, .55);
+
+            img { display: block; width: 64px; height: 64px; border-radius: 50%; }
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset: -10px;
+                border-radius: 50%;
+                background: radial-gradient(closest-side, rgba($accent, .22), rgba($accent, 0));
+                z-index: -1;
+                will-change: transform, opacity;
+                animation: login-breathe 5s ease-in-out infinite;
+            }
+        }
+        .tagline-flame { font-size: .8em; color: $accent; margin-right: 2px; opacity: .85; }
+
+        .logo {
+            margin: 0;
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -.01em;
+            line-height: 1.1;
+            // Dark wordmark warming into the portal red: Etrigan's fire, kept quiet
+            background: linear-gradient(180deg, $ink 0%, $ink 45%, $accent-dark 80%, $accent 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .tagline {
+            margin: 6px 0 0;
+            color: $accent-dark;
+            font-weight: 500;
+            font-style: italic;
+        }
+    }
+
+    .welcome {
+        margin: 16px 0 24px;
+        text-align: center;
+        color: $text;
+        line-height: 1.55;
+        font-size: .9rem;
+    }
+
+    .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: $muted;
+        font-size: .68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .12em;
+        margin-bottom: 18px;
+
+        &::before, &::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .1), rgba(0, 0, 0, 0));
+        }
+    }
+
+    // Fixed-size slot: Google's iframe paints over the placeholder without moving anything
+    .gsi-slot {
+        position: relative;
+        height: 44px;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .gsi-placeholder, .gsi-busy, .gsi-button {
+        position: absolute;
+        inset: 0;
+    }
+
+    .gsi-placeholder {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 4px;
+        border-radius: 22px;
+        background: #fff;
+        border: 1px solid #dadce0;
+
+        .g-dot { width: 32px; height: 32px; margin-left: 2px; border-radius: 50%; background: #f1f3f4; }
+        .g-line { flex: 1; max-width: 140px; height: 10px; margin-left: 16px; border-radius: 5px; background: #eceff1; }
+    }
+
+    .gsi-button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        // Google renders inside its own wrapper; keep it from adding height to the slot
+        > div { width: 100%; height: 44px; overflow: hidden; display: flex; justify-content: center; }
+    }
+
+    .gsi-busy {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-radius: 22px;
+        background: #f3f3f3;
+        font-weight: 600;
+        color: #555;
+        animation: login-fade-in .2s $ease both;
+    }
+
+    .spinner {
+        width: 16px; height: 16px;
+        border-radius: 50%;
+        border: 2px solid rgba($accent, .25);
+        border-top-color: $accent;
+        animation: login-spin .8s linear infinite;
+    }
+
+    .login-help {
+        text-align: center;
+        margin: 16px 0 0;
+        color: $muted;
+        font-size: .78rem;
+
+        svg { color: $accent; margin-right: 4px; }
+        strong { color: #333; }
+    }
+
+    .footer-text {
+        margin-top: 26px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(0, 0, 0, .06);
+        text-align: center;
+        color: $muted;
+
+        p { margin: 0 0 6px; }
+        svg { color: $accent; }
+        a {
+            display: inline-block;
+            border-radius: 8px;
+            transition: transform .18s $ease;
+            &:hover { transform: scale(1.04); }
+            &:focus-visible { outline: 2px solid $accent; outline-offset: 3px; }
+        }
+        .logo-pic { display: block; height: 36px; width: auto; }
+    }
+}
+
+@keyframes login-card-in {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes login-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes login-flame {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .85; }
+    50% { transform: translate3d(1.5vw, -3vh, 0) scale(1.05); opacity: 1; }
+}
+
+@keyframes login-turn {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes login-ember {
+    0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
+    10% { opacity: .8; }
+    70% { opacity: .45; }
+    100% { transform: translate3d(var(--drift), -100vh, 0) scale(.5); opacity: 0; }
+}
+
+@keyframes login-tongue {
+    0%, 100% { transform: scale(1, 1) skewX(0deg); }
+    33% { transform: scale(.97, 1.08) skewX(2deg); }
+    66% { transform: scale(1.02, .94) skewX(-2deg); }
+}
+
+@keyframes login-breathe {
+    0%, 100% { transform: scale(.92); opacity: .6; }
+    50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes login-shimmer {
+    0% { transform: translate3d(-110%, 0, 0); }
+    35%, 100% { transform: translate3d(360%, 0, 0); }
+}
+
+@keyframes login-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media only screen and (max-width: 480px) {
+    #login.login-page {
+        padding: 24px 16px;
+
+        .login-card { padding: 36px 22px 22px; border-radius: 20px; }
+        .brand .logo { font-size: 2.1rem; }
+        .welcome { margin: 12px 0 20px; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #login.login-page {
+        .login-card.is-ready, .gsi-busy { animation: none; opacity: 1; }
+        .flame, .sigil, .flame-line .tongue, .brand .seal::after, .card-edge::after { animation: none; }
+        .embers { display: none; }
+        .spinner { animation-duration: 2s; }
+    }
+}

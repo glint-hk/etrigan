@@ -1,0 +1,107 @@
+#downloads-table {
+    padding: 30px 15px 25px 15px;
+
+    .heading {
+		color: #777;
+		margin-bottom: 16px;
+        font-size: .8rem;
+        text-transform: uppercase;
+        margin-left: 25px;
+
+        span {
+            font-size: .7rem;
+            margin-right: 14px;
+        }
+	}
+
+    .fill-online-heading {
+        margin-top: 22px;
+    }
+
+    .seperator {
+        margin: 0 35px;
+        border-bottom: 1px solid #E2E2E2;
+    }
+
+    .download-container {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+        margin: 25px 15px 20px 5px;
+	}
+
+    .row {
+        font-size: .8rem;
+        border-radius: 5px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+        margin: 0 10px;
+
+        a {
+            display: block;
+            padding: 10px 20px;
+            text-decoration: none;
+            color: black;
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: .65rem;
+            border-radius: 10px;
+        }
+
+        a:hover, .download-link:hover:not(:disabled) {
+            background-color: #f1f1f1;
+            color: #C02E2E;
+        }
+	}
+}
+
+@media only screen and (max-width: 720px) {
+    #downloads-table {
+        .download-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            margin: 25px 15px 20px 5px;
+        }
+
+        .row {
+            a {
+                padding: 7px 20px;
+                background-color: #f6f6f6;
+                margin: 5px 0;
+                border-radius: 7px;
+                font-size: .75rem;
+            }
+        }
+    }
+}
+// Downloads are buttons (they fetch with the login token), styled like the old links
+#downloads-table .row .download-link {
+    display: block;
+    width: 100%;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: none;
+    cursor: pointer;
+    text-align: left;
+    color: black;
+    text-transform: uppercase;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: .65rem;
+
+    &:disabled { cursor: default; opacity: .55; }
+    &.is-busy { color: #C02E2E; opacity: 1; }
+    &:focus-visible { outline: 2px solid #C02E2E; outline-offset: 2px; }
+}
+
+@media only screen and (max-width: 720px) {
+    #downloads-table .row .download-link {
+        padding: 7px 20px;
+        background-color: #f6f6f6;
+        margin: 5px 0;
+        border-radius: 7px;
+        font-size: .75rem;
+    }
+}

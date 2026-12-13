@@ -1,0 +1,10 @@
+# NOTE: crawlers only read robots.txt from the domain root (https://teamsynapse.app/robots.txt).
+# This copy at /etrigan/robots.txt is ignored by Google; it documents the rules Etrigan needs.
+# Copy the Etrigan lines into the root robots.txt for them to take effect.
+
+User-agent: *
+Allow: /etrigan/$
+Disallow: /etrigan/downloads/
+Disallow: /server/
+
+Sitemap: https://teamsynapse.app/etrigan/sitemap.xml

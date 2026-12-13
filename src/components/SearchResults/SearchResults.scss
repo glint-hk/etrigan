@@ -1,0 +1,36 @@
+#searchResults {
+    width: 100%;
+    text-align: center;
+
+    .heading {
+        padding-top: 20px;
+        font-weight: 600;
+    }
+
+    .search-results-container {
+        margin-top: 20px;
+
+        .search-results {
+
+            .search-item {
+                display: inline-block;
+                width: 175px;
+                margin: 0px 15px 30px 10px;
+                border-radius: 15px;
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 700px) {
+    #searchResults {
+        .search-results-container {
+            .search-results {
+                .search-item {
+                    width: 75%;
+                    margin: 0px 10px 30px 10px;
+                }
+            }
+        }
+    }
+}

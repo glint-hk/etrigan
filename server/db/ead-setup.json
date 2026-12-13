@@ -1,0 +1,39 @@
+{
+  "_comment": "EAD workflow set-up. Load with: node server/scripts/eadSetup.js server/db/ead-setup.json  (safe to re-run; it updates existing rows). CCA routing follows the Budget Summary FY 2026-27. CCAs not listed here go to the President; CCAs in no_ead can't file EADs.",
+  "council": [
+    { "email": "secy.president@iiml.ac.in", "position": "President" },
+    { "email": "secy.treasurer@iiml.ac.in", "position": "Treasurer" },
+    { "email": "secy.academics@iiml.ac.in", "position": "Academic Secretary" },
+    { "email": "secy.culture@iiml.ac.in", "position": "Cultural Secretary" },
+    { "email": "secy.events@iiml.ac.in", "position": "Events Secretary" },
+    { "email": "secy.infrastructure@iiml.ac.in", "position": "Infrastructure & IT Secretary" },
+    { "email": "secy.mess@iiml.ac.in", "position": "Mess Secretary" },
+    { "email": "secy.sports@iiml.ac.in", "position": "Sports Secretary" },
+    { "email": "council@iiml.ac.in", "position": "Student Council" }
+  ],
+  "sa_office": [
+    { "email": "studentaff@iiml.ac.in", "position": "Student Affairs Office" },
+    { "email": "studentaffchair@iiml.ac.in", "position": "Chairperson, Student Affairs", "holder_name": "Prof. Rajesh Aithal" }
+  ],
+  "cca_secretary": {
+    "Cultural Secretary": [
+      "Abhivyakti", "Art Strokes", "Bhavishya", "Cultural Committee", "Forty Two",
+      "Lucknow Laughter Club", "Random Walk", "Rang", "Spic Macay", "Three.Four"
+    ],
+    "Events Secretary": [
+      "Credence Capital", "E-Cell", "Industry Interaction Cell", "MCC", "Public Policy Club", "Quizzing Commoners",
+      "The Orators Circle", "Alumni Committee", "Manfest Varchasva"
+    ],
+    "Sports Secretary": ["Sports Committee"],
+    "Mess Secretary": ["Mess Committee"],
+    "Infrastructure & IT Secretary": ["Infrastructure & Audit Committee", "Right Angles", "Tails & Tales", "Team SynapsE"],
+    "Academic Secretary": [
+      "BizTech", "CSC", "Crack Tank", "Helics", "IGFAB", "Operation Interest Group", "PRISM", "SIGFI",
+      "Stex Committee", "Team Disha", "Academic Committee", "Team Ignicion"
+    ]
+  },
+  "no_ead": [
+    "Placement Buddies", "Placement Committee", "Placement Controls", "Placement Systems", "Placement Troubleshooter",
+    "Corporate Relations Committee"
+  ]
+}

@@ -1,0 +1,116 @@
+#navbar {
+    text-align: center;
+    // background-image: linear-gradient(#858585, rgba(0, 0, 0, 0));
+    background-color: rgb(255, 255, 255);
+    border-radius: 0px 0 10px 10px;
+    box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    width: 100%;
+    z-index: 10;
+
+    .display-none {
+        display: none;
+        top: -10px
+    }
+
+    .main {
+        margin: auto;
+        max-width: 1120px;
+        display: flex;
+
+        .left-panel {
+            width: 25%;
+            margin: auto;
+            // background-color: green;
+
+        }
+
+        .logo {
+            // width: 50px;
+            margin: auto;
+            padding: 20px 10px;
+            color: black;
+            .red {
+                color: #C02E2E;
+            }
+        }
+
+        .middle-panel {
+            width: 50%;
+
+            .logo {
+                font-size: 1.5rem;
+
+                .red {
+                    color: #C02E2E;
+                }
+            }
+
+            // background-color: rgb(77, 6, 255);
+            // background-color: purple;
+        }
+
+        .right-panel {
+            width: 25%;
+            // background-color: brown;
+
+        }
+    }
+
+    .mobile-container {
+        display: none;
+        width: 100%;
+    }
+
+}
+
+.navbar-left-panel {
+    display: none;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    // max-width: 400px;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    // background-color: red;
+    #leftPanel {
+        height: 100%;
+        margin: 0;
+        border-radius: 0;
+    }
+}
+
+
+@media only screen and (max-width: 1024px) {
+
+    .navbar-left-panel {
+        display: unset !important;
+    }
+
+    #navbar {
+        .desktop {
+            display: none;
+        }
+
+        .mobile-container {
+            display: block;
+            .mobile {
+                display: flex;
+            }
+            #searchBar {
+                .advanced-search {
+                    right: unset;
+                    position: relative;
+                }
+            }
+        }
+        
+    }
+
+    .logo {
+        a {
+            text-decoration: none;
+            color: black;
+        }
+    }
+}

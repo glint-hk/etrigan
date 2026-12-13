@@ -1,0 +1,133 @@
+#searchModal {
+    background-color: white;
+
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin: auto;
+    width: 100%;
+    height: 100%;
+    overflow-y: scroll;
+    .container {
+
+        padding: 20px;
+        text-align: left;
+
+        .close-button {
+            text-align: right;
+
+            svg {
+                cursor: pointer;
+            }
+        }
+
+        .search-container {
+            max-width: 920px;
+            margin: auto;
+            width: 100%;
+            .column-container {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                column-gap: 40px;
+    
+                .column {
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+    
+                    textarea {
+                        max-width: 340px;
+                    }
+
+                    .inline {
+                        display: flex;
+                        .form-element-container {
+                            width: 45%;
+                            margin-right: 10px;
+                        }
+                    }
+                }
+            }
+
+            // .filter-dropdown {
+            //     display: inline-flex;
+            // }
+
+            // .filter-search {
+            //     .input-container {
+
+            //         // background-color: lightcoral;
+            //         max-width: unset;
+
+            //         .input {
+            //             text-align: center;
+
+            //             input {
+            //                 max-width: unset;
+            //             }
+            //         }
+            //     }
+            // }
+
+            // .search-results {
+            //     margin-top: 20px;
+
+            //     height: calc(100vh - 170px);
+
+            //     // text-align: center;
+            //     .search-results-container {
+            //         // overflow: hidden;
+            //         // overflow-y: scroll;
+            //         // -ms-overflow-style: none;
+            //         // scrollbar-width: thin;
+            //         // height: 100%;
+
+            //         .search-item {
+            //             display: inline-block;
+            //             background-color: rgb(255, 125, 125);
+            //             height: 167px;
+            //             width: 120px;
+            //             margin: 0px 15px 30px 15px;
+            //             border-radius: 15px;
+            //         }
+            //     }
+
+                
+            // }
+
+
+        }
+    }
+
+}
+
+@media only screen and (max-width: 1024px) {
+    .column-container {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        // background-color: aqua;
+    }
+    .column {
+        width: 100%;
+    }
+}
+
+// @media only screen and (max-width: 500px) {
+
+//     #searchModal {
+//         .search-container {
+//             .search-results-container {
+//                 text-align: center;
+//                 .search-item {
+//                     height: 139px !important;
+//                     width: 100px !important;
+//                     margin: 0px 10px 20px 10px !important;
+//                     background-color: red  !important;
+//                 }
+//             }
+//         }
+//     }
+
+// }

@@ -1,0 +1,28 @@
+.input-container {
+    width: 100%;
+    max-width: 400px;
+    font-size: 0.8rem;
+    margin-top: 10px;
+    .input {
+        label {
+            margin-left: 3px;
+            font-weight: 500;
+        }
+        input {
+            padding: 10px 0px 10px 20px;
+            border-radius: 20px;
+            width: 95%;
+            max-width: 500px;
+            border: 1px solid black;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #C02E2E;
+        }
+        
+        label,  input {
+            margin-top: 5px;
+        }
+    }
+}
